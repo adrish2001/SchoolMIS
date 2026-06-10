@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}
+Classes
+{% endblock %}
+
+{% block content %}
+
+<h1>🏫 Class Management</h1>
+
+<a class="btn" href="/add-class">
+
+➕ Add Class
+
+</a>
+
+<br><br>
+
+<input
+type="text"
+id="classSearch"
+placeholder="Search Classes...">
+
+<br><br>
+
+<table id="classTable">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Subject</th>
+<th>Grade</th>
+<th>Type</th>
+<th>Teacher</th>
+<th>Room</th>
+<th>Period</th>
+<th>Semester</th>
+<th>Students</th>
+<th>Actions</th>
+
+</tr>
+
+{% for c in classes %}
+
+<tr>
+
+<td>{{c.class_id}}</td>
+
+<td>{{c.name}}</td>
+
+<td>{{c.subject}}</td>
+
+<td>{{c.grade}}</td>
+
+<td>{{c.class_type}}</td>
+
+<td>{{c.teacher_name}}</td>
+
+<td>{{c.room}}</td>
+
+<td>{{c.period}}</td>
+
+<td>{{c.semester}}</td>
+
+<td>{{c.student_count}}</td>
+
+<td>
+
+<a class="btn"
+href="/edit-class/{{c.class_id}}">
+
+Edit
+
+</a>
+
+<a class="btn"
+href="/delete-class/{{c.class_id}}"
+onclick="return confirm('Delete this class?')">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<script>
+
+const classSearch =
+document.getElementById(
+"classSearch"
+);
+
+classSearch.addEventListener(
+"keyup",
+function(){
+
+const filter =
+this.value.toLowerCase();
+
+const rows =
+document.querySelectorAll(
+"#classTable tr"
+);
+
+rows.forEach(
+function(row,index){
+
+if(index===0){
+return;
+}
+
+const text =
+row.innerText.toLowerCase();
+
+row.style.display =
+text.includes(filter)
+?
+""
+:
+"none";
+
+});
+
+});
+
+</script>
+
+{% endblock %}

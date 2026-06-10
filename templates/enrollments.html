@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Enrollments{% endblock %}
+
+{% block content %}
+
+<h1>Enrollments</h1>
+
+<a class="btn" href="/add-enrollment">Add Enrollment</a>
+
+<br><br>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Student</th>
+<th>Class</th>
+</tr>
+
+{% for e in enrollments %}
+
+<tr>
+
+<td>{{e.enrollment_id}}</td>
+
+<td>
+{% for s in students %}
+    {% if s.student_id == e.student_id %}
+        {{s.first_name}} {{s.last_name}}
+    {% endif %}
+{% endfor %}
+</td>
+
+<td>
+{% for c in classes %}
+    {% if c.class_id == e.class_id %}
+        {{c.name}}
+    {% endif %}
+{% endfor %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

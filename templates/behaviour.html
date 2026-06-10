@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+Behavior
+{% endblock %}
+
+{% block content %}
+
+<h1>⚠ Behavior Management</h1>
+
+<a class="btn"
+href="/add-behavior">
+
+➕ Add Incident
+
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+<th>Student</th>
+<th>Date</th>
+<th>Teacher</th>
+<th>Incident</th>
+<th>Severity</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+{% for record in records %}
+
+<tr>
+
+<td>{{record.record_id}}</td>
+<td>{{record.student_id}}</td>
+<td>{{record.date}}</td>
+<td>{{record.teacher}}</td>
+<td>{{record.incident_type}}</td>
+<td>{{record.severity}}</td>
+<td>{{record.status}}</td>
+
+<td>
+
+<a
+class="btn"
+href="/delete-behavior/{{record.record_id}}">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

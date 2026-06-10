@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}
+Assignment Reports
+{% endblock %}
+
+{% block content %}
+
+<h1>📋 Assignment Reports</h1>
+
+<form method="GET">
+
+<label>Report Period</label>
+
+<select name="period">
+
+<option value="daily">
+Daily
+</option>
+
+<option value="weekly">
+Weekly
+</option>
+
+<option value="monthly">
+Monthly
+</option>
+
+<option value="quarter1">
+Quarter 1
+</option>
+
+<option value="quarter2">
+Quarter 2
+</option>
+
+<option value="quarter3">
+Quarter 3
+</option>
+
+<option value="quarter4">
+Quarter 4
+</option>
+
+<option value="semester1">
+Semester 1
+</option>
+
+<option value="semester2">
+Semester 2
+</option>
+
+<option value="annual">
+Annual
+</option>
+
+</select>
+
+<button type="submit">
+
+Generate Report
+
+</button>
+
+</form>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Open Assignments</h3>
+
+<p>{{ open_count }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Closed Assignments</h3>
+
+<p>{{ closed_count }}</p>
+
+</div>
+
+</div>
+
+<br>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+<th>Title</th>
+<th>Category</th>
+<th>Points</th>
+<th>Due Date</th>
+<th>Status</th>
+
+</tr>
+
+{% for assignment in assignments %}
+
+<tr>
+
+<td>{{assignment.assignment_id}}</td>
+
+<td>{{assignment.title}}</td>
+
+<td>{{assignment.category}}</td>
+
+<td>{{assignment.max_points}}</td>
+
+<td>{{assignment.due_date}}</td>
+
+<td>{{assignment.status}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

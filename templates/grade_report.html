@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}
+Grade Reports
+{% endblock %}
+
+{% block content %}
+
+<h1>📚 Grade Reports</h1>
+
+<form method="GET">
+
+<label>Report Period</label>
+
+<select name="period">
+
+<option value="daily">Daily</option>
+<option value="weekly">Weekly</option>
+<option value="monthly">Monthly</option>
+<option value="quarter1">Quarter 1</option>
+<option value="quarter2">Quarter 2</option>
+<option value="quarter3">Quarter 3</option>
+<option value="quarter4">Quarter 4</option>
+<option value="semester1">Semester 1</option>
+<option value="semester2">Semester 2</option>
+<option value="annual">Annual</option>
+
+</select>
+
+<button type="submit">
+
+Generate Report
+
+</button>
+
+</form>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Total Grades</h3>
+
+<p>{{ total_grades }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Average Score</h3>
+
+<p>{{ average_score }}%</p>
+
+</div>
+
+</div>
+
+<br>
+
+<table>
+
+<tr>
+
+<th>Student</th>
+<th>Assignment</th>
+<th>Score</th>
+<th>Max Points</th>
+<th>Percentage</th>
+
+</tr>
+
+{% for grade in grades %}
+
+<tr>
+
+<td>{{grade.student_id}}</td>
+
+<td>{{grade.assignment}}</td>
+
+<td>{{grade.score}}</td>
+
+<td>{{grade.max_points}}</td>
+
+<td>
+
+{{ ((grade.score|float /
+grade.max_points|float)
+*100)|round(1) }}%
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

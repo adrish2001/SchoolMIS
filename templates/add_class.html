@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Class
+{% endblock %}
+
+{% block content %}
+
+<h1>Add Class</h1>
+
+<form method="POST">
+
+<label>Class Name</label>
+<input name="name" required>
+
+<br><br>
+
+<label>Subject</label>
+<input name="subject" required>
+
+<br><br>
+
+<label>Grade</label>
+<input name="grade" required>
+
+<br><br>
+
+<label>Class Type</label>
+
+<select name="class_type">
+
+<option>Academic</option>
+<option>ASA</option>
+<option>Detention</option>
+<option>Support</option>
+<option>Advisory</option>
+<option>Homeroom</option>
+<option>Exam Prep</option>
+
+</select>
+
+<br><br>
+
+<label>Teacher</label>
+
+<select name="teacher_id">
+
+<option value="">Unassigned</option>
+
+{% for teacher in teachers %}
+
+<option value="{{teacher.teacher_id}}">
+
+{{teacher.first_name}}
+{{teacher.last_name}}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Room</label>
+
+<input name="room">
+
+<br><br>
+
+<label>Period</label>
+
+<select name="period">
+
+<option>P1</option>
+<option>P2</option>
+<option>P3</option>
+<option>P4</option>
+<option>P5</option>
+<option>P6</option>
+<option>P7</option>
+<option>P8</option>
+<option>After School</option>
+
+</select>
+
+<br><br>
+
+<label>Semester</label>
+
+<select name="semester">
+
+<option>S1</option>
+<option>S2</option>
+<option>Full Year</option>
+
+</select>
+
+<br><br>
+
+<label>School Year</label>
+
+<input
+name="school_year"
+value="2026">
+
+<br><br>
+
+<button type="submit">
+
+Save Class
+
+</button>
+
+</form>
+
+{% endblock %}

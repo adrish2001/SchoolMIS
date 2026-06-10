@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Class
+{% endblock %}
+
+{% block content %}
+
+<h1>Edit Class</h1>
+
+<form method="POST">
+
+<label>Class Name</label>
+
+<input
+name="name"
+value="{{current_class.name}}"
+required>
+
+<br><br>
+
+<label>Subject</label>
+
+<input
+name="subject"
+value="{{current_class.subject}}"
+required>
+
+<br><br>
+
+<label>Grade</label>
+
+<input
+name="grade"
+value="{{current_class.grade}}"
+required>
+
+<br><br>
+
+<label>Room</label>
+
+<input
+name="room"
+value="{{current_class.room}}"
+required>
+
+<br><br>
+
+<button type="submit">
+
+Update Class
+
+</button>
+
+</form>
+
+{% endblock %}

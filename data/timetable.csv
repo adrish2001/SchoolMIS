@@ -1,0 +1,4 @@
+schedule_id,class_id,day,start_time,end_time
+1,1,Monday,08:00,08:50
+2,1,Wednesday,08:00,08:50
+3,2,Tuesday,09:00,09:50

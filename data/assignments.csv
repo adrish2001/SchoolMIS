@@ -1,0 +1,4 @@
+assignment_id,class_id,title,category,max_points,due_date,status,description
+1,1,Arrays Quiz,Quiz,20,2026-06-15,Open,Quiz on arrays
+2,1,Sorting Project,Project,100,2026-06-20,Open,Sorting algorithms project
+3,2,Midterm Exam,Exam,100,2026-07-01,Open,Semester midterm

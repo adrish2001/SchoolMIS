@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>{% block title %}{% endblock %}</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <a href="/">📊 Dashboard</a>
+
+    <a href="/students">👨‍🎓 Students</a>
+
+    <a href="/teachers">👨‍🏫 Teachers</a>
+
+    <a href="/pastoral">❤️ Pastoral Care</a>
+
+    <a href="/behavior">⚠ Behavior</a>
+
+    <a href="/classes">🏫 Classes</a>
+
+    <a href="/enrollments">👥 Enrollments</a>
+
+    <a href="/attendance">📝 Attendance</a>
+
+    <a href="/gradebook">📚 Gradebook</a>
+
+    <a href="/assignments">📋 Assignments</a>
+
+    <a href="/reports">📑 Reports</a>
+
+</div>
+
+<div class="main">
+
+{% block content %}
+{% endblock %}
+
+</div>
+
+</body>
+
+</html>

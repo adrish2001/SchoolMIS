@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Add Enrollment{% endblock %}
+
+{% block content %}
+
+<h1>Add Enrollment</h1>
+
+<form method="POST">
+
+<label>Student</label>
+
+<select name="student_id" required>
+
+{% for s in students %}
+
+<option value="{{s.student_id}}">
+{{s.first_name}} {{s.last_name}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Class</label>
+
+<select name="class_id" required>
+
+{% for c in classes %}
+
+<option value="{{c.class_id}}">
+{{c.name}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<button type="submit">Save</button>
+
+</form>
+
+{% endblock %}

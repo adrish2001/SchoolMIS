@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}
+Reports Center
+{% endblock %}
+
+{% block content %}
+
+<h1>📑 Reports Center</h1>
+
+<div class="cards">
+
+    <div class="card">
+
+        <h3>📝 Attendance Reports</h3>
+
+        <p>
+            Daily, Weekly, Monthly,
+            Quarterly, Semester and Annual
+            Attendance Statistics
+        </p>
+
+        <a class="btn"
+           href="/attendance-report">
+           Open Report
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📋 Assignment Reports</h3>
+
+        <p>
+            Assignment Completion,
+            Open vs Closed,
+            Performance Analysis
+        </p>
+
+        <a class="btn"
+           href="/assignment-report">
+           Open Report
+        </a>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📚 Grade Reports</h3>
+
+        <p>
+            Student Averages,
+            Class Averages,
+            Grade Distribution
+        </p>
+
+        <a class="btn"
+           href="/grade-report">
+           Open Report
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

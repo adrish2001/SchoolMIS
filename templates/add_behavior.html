@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Behavior Record
+{% endblock %}
+
+{% block content %}
+
+<h1>⚠ Add Behavior Incident</h1>
+
+<form method="POST">
+
+<label>Student</label>
+
+<select
+name="student_id">
+
+{% for student in students %}
+
+<option value="{{student.student_id}}">
+
+{{student.first_name}}
+{{student.last_name}}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Date</label>
+
+<input
+type="date"
+name="date"
+required>
+
+<br><br>
+
+<label>Teacher</label>
+
+<input
+name="teacher">
+
+<br><br>
+
+<label>Incident Type</label>
+
+<select name="incident_type">
+
+<option>Disruption</option>
+<option>Bullying</option>
+<option>Late Arrival</option>
+<option>Uniform Violation</option>
+<option>Technology Misuse</option>
+<option>Academic Dishonesty</option>
+<option>Other</option>
+
+</select>
+
+<br><br>
+
+<label>Severity</label>
+
+<select name="severity">
+
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+<option>Critical</option>
+
+</select>
+
+<br><br>
+
+<label>Action Taken</label>
+
+<input name="action_taken">
+
+<br><br>
+
+<label>Status</label>
+
+<select name="status">
+
+<option>Open</option>
+<option>Resolved</option>
+<option>Closed</option>
+
+</select>
+
+<br><br>
+
+<label>Notes</label>
+
+<textarea
+name="notes"
+rows="5">
+
+</textarea>
+
+<br><br>
+
+<button type="submit">
+
+Save Incident
+
+</button>
+
+</form>
+
+{% endblock %}

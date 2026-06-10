@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Grade
+{% endblock %}
+
+{% block content %}
+
+<h1>📚 Add Grade</h1>
+
+<form method="POST">
+
+<label>Student</label>
+
+<select name="student_id" required>
+
+{% for student in students %}
+
+<option value="{{student.student_id}}">
+
+{{student.first_name}}
+{{student.last_name}}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Class ID</label>
+
+<input
+name="class_id"
+required>
+
+<br><br>
+
+<label>Assignment</label>
+
+<input
+name="assignment"
+required>
+
+<br><br>
+
+<label>Category</label>
+
+<select
+name="category"
+required>
+
+<option>Homework</option>
+<option>Quiz</option>
+<option>Project</option>
+<option>Lab</option>
+<option>Exam</option>
+<option>Participation</option>
+
+</select>
+
+<br><br>
+
+<label>Maximum Points</label>
+
+<input
+name="max_points"
+type="number"
+required>
+
+<br><br>
+
+<label>Student Score</label>
+
+<input
+name="score"
+type="number"
+required>
+
+<br><br>
+
+<label>Teacher</label>
+
+<input
+name="teacher">
+
+<br><br>
+
+<label>Comments</label>
+
+<textarea
+name="comments"
+rows="4">
+
+</textarea>
+
+<br><br>
+
+<label>Date</label>
+
+<input
+name="date"
+type="date"
+required>
+
+<br><br>
+
+<button type="submit">
+
+💾 Save Grade
+
+</button>
+
+</form>
+
+{% endblock %}

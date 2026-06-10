@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Teacher
+{% endblock %}
+
+{% block content %}
+
+<h1>✏ Edit Teacher</h1>
+
+<form method="POST">
+
+<label>First Name</label>
+
+<input
+name="first_name"
+value="{{current_teacher.first_name}}"
+required>
+
+<br><br>
+
+<label>Last Name</label>
+
+<input
+name="last_name"
+value="{{current_teacher.last_name}}"
+required>
+
+<br><br>
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+value="{{current_teacher.email}}"
+required>
+
+<br><br>
+
+<label>Department</label>
+
+<input
+name="department"
+value="{{current_teacher.department}}">
+
+<br><br>
+
+<label>Role</label>
+
+<input
+name="role"
+value="{{current_teacher.role}}">
+
+<br><br>
+
+<button type="submit">
+
+💾 Update Teacher
+
+</button>
+
+</form>
+
+{% endblock %}

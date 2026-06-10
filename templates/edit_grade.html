@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Grade
+{% endblock %}
+
+{% block content %}
+
+<h1>Edit Grade</h1>
+
+<form method="POST">
+
+<p>
+
+Assignment:
+<strong>
+{{grade.assignment}}
+</strong>
+
+</p>
+
+<label>Score</label>
+
+<input
+name="score"
+value="{{grade.score}}"
+required>
+
+<br><br>
+
+<label>Comments</label>
+
+<textarea
+name="comments">
+
+{{grade.comments}}
+
+</textarea>
+
+<br><br>
+
+<button type="submit">
+
+Update Grade
+
+</button>
+
+</form>
+
+{% endblock %}

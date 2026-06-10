@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Students</h3>
+        <p>{{student_count}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Classes</h3>
+        <p>{{class_count}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Attendance</h3>
+        <p>{{attendance_percent}}%</p>
+    </div>
+
+    <div class="card">
+        <h3>Average Grade</h3>
+        <p>{{average_grade}}</p>
+    </div>
+
+    <div class="card">
+        <h3>Assignments</h3>
+        <p>{{assignment_count}}</p>
+    </div>
+
+</div>
+
+{% endblock %}

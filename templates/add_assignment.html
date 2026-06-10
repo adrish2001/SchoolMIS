@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Assignment
+{% endblock %}
+
+{% block content %}
+
+<h1>Add Assignment</h1>
+
+<form method="POST">
+
+<label>Class</label>
+
+<select name="class_id" required>
+
+{% for c in classes %}
+
+<option value="{{c.class_id}}">
+{{c.name}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<label>Title</label>
+
+<input
+name="title"
+required>
+
+<br><br>
+
+<label>Category</label>
+
+<select name="category">
+
+<option>Homework</option>
+<option>Quiz</option>
+<option>Project</option>
+<option>Lab</option>
+<option>Exam</option>
+
+</select>
+
+<br><br>
+
+<label>Maximum Points</label>
+
+<input
+type="number"
+name="max_points"
+required>
+
+<br><br>
+
+<label>Due Date</label>
+
+<input
+type="date"
+name="due_date"
+required>
+
+<br><br>
+
+<label>Description</label>
+
+<textarea
+name="description">
+</textarea>
+
+<br><br>
+
+<button type="submit">
+Save Assignment
+</button>
+
+</form>
+
+{% endblock %}

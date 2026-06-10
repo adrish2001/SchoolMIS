@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}
+Attendance Reports
+{% endblock %}
+
+{% block content %}
+
+<h1>📝 Attendance Reports</h1>
+
+<form method="GET">
+
+<label>Report Period</label>
+
+<select name="period">
+
+<option value="daily">
+Daily
+</option>
+
+<option value="weekly">
+Weekly
+</option>
+
+<option value="monthly">
+Monthly
+</option>
+
+<option value="quarter1">
+Quarter 1
+</option>
+
+<option value="quarter2">
+Quarter 2
+</option>
+
+<option value="quarter3">
+Quarter 3
+</option>
+
+<option value="quarter4">
+Quarter 4
+</option>
+
+<option value="semester1">
+Semester 1
+</option>
+
+<option value="semester2">
+Semester 2
+</option>
+
+<option value="annual">
+Annual
+</option>
+
+</select>
+
+<button type="submit">
+
+Generate Report
+
+</button>
+
+</form>
+
+<br>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>Present</h3>
+
+<p>{{ totals.Present }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Absent</h3>
+
+<p>{{ totals.Absent }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Late</h3>
+
+<p>{{ totals.Late }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Excused</h3>
+
+<p>{{ totals.Excused }}</p>
+
+</div>
+
+<div class="card">
+
+<h3>Medical</h3>
+
+<p>{{ totals.Medical }}</p>
+
+</div>
+
+</div>
+
+{% endblock %}

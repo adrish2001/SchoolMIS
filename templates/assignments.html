@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+Assignments
+{% endblock %}
+
+{% block content %}
+
+<h1>Assignments</h1>
+
+<a class="btn" href="/add-assignment">
+➕ Add Assignment
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Class</th>
+    <th>Title</th>
+    <th>Category</th>
+    <th>Points</th>
+    <th>Due Date</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for assignment in assignments %}
+
+<tr>
+
+<td>{{assignment.assignment_id}}</td>
+
+<td>{{assignment.class_id}}</td>
+
+<td>{{assignment.title}}</td>
+
+<td>{{assignment.category}}</td>
+
+<td>{{assignment.max_points}}</td>
+
+<td>{{assignment.due_date}}</td>
+
+<td>{{assignment.status}}</td>
+
+<td>
+
+<a href="/edit-assignment/{{assignment.assignment_id}}">
+Edit
+</a>
+
+|
+
+<a href="/delete-assignment/{{assignment.assignment_id}}"
+onclick="return confirm('Delete Assignment?')">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

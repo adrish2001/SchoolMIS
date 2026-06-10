@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Profile
+{% endblock %}
+
+{% block content %}
+
+<h1>
+
+👨‍🎓
+
+{{student.first_name}}
+
+{{student.last_name}}
+
+</h1>
+
+<hr>
+
+<h2>Basic Information</h2>
+
+<p><b>ID:</b> {{student.student_id}}</p>
+
+<p><b>Email:</b> {{student.email}}</p>
+
+<p><b>Class:</b> {{student.class_id}}</p>
+
+<hr>
+
+<h2>Attendance Records</h2>
+
+<p>
+
+Total Records:
+
+{{attendance|length}}
+
+</p>
+
+<hr>
+
+<h2>Grade Records</h2>
+
+<p>
+
+Total Grades:
+
+{{grades|length}}
+
+</p>
+
+<hr>
+
+<h2>Pastoral Records</h2>
+
+<p>
+
+Total Records:
+
+{{pastoral|length}}
+
+</p>
+
+<hr>
+
+<h2>Behavior Records</h2>
+
+<p>
+
+Total Records:
+
+{{behavior|length}}
+
+</p>
+
+{% endblock %}
